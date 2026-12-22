@@ -125,3 +125,11 @@ def test_social_exchange(monkeypatch):
         assert exchange("b" * 50).status_code == 401
         assert exchange(verifier).json()["email"] == "mock@example.org"
         assert exchange(verifier).status_code == 401
+
+def test_reject_expired_and_invalid_tokens():
+    from datetime import timedelta
+    from app.core.security import create_access_token
+    with TestClient(app) as client:
+        for token in ["invalid", create_access_token("example", timedelta(seconds=-30))]:
+            result = client.get(ROOT + "/documents", headers={"Authorization": "Bearer " + token})
+            assert result.status_code == 401

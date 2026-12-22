@@ -1,3 +1,4 @@
+import logging
 from datetime import datetime, timedelta, timezone
 from typing import Optional, Any, Union
 from jose import jwt, JWTError
@@ -26,6 +27,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.models.entities import User
 
+logger = logging.getLogger(__name__)
 bearer_scheme = HTTPBearer(auto_error=False)
 
 
@@ -40,6 +42,7 @@ def get_current_user(
     )
 
     if credentials is None:
+        logger.warning('Session rejected: bearer credential missing')
         raise auth_error
 
     try:
@@ -47,18 +50,21 @@ def get_current_user(
             credentials.credentials,
             settings.SECRET_KEY,
             algorithms=[settings.ALGORITHM],
+            options={'require_exp': True, 'require_sub': True},
         )
         user_id = payload.get("sub")
 
         if not isinstance(user_id, str) or not user_id:
             raise auth_error
 
-    except JWTError:
+    except JWTError as error:
+        logger.warning('Session rejected during validation (%s)', type(error).__name__)
         raise auth_error
 
     user = db.query(User).filter(User.id == user_id).first()
 
     if user is None:
+        logger.warning('Session rejected: account unavailable')
         raise auth_error
 
     return user
