@@ -26,7 +26,7 @@ def get_dashboard_overview(db: Session = Depends(get_db)):
     tasks_count = db.query(Task).filter(Task.status != "completed").count()
     skills_count = db.query(UserSkill).count()
     app_count = db.query(JobApplication).count()
-    memories_count = db.query(Memory).filter(Memory.is_active == True).count()
+    memories_count = db.query(Memory).filter(Memory.consent_given.is_(True)).count()
     docs_count = db.query(Document).count()
 
     metrics = DashboardMetrics(
@@ -41,7 +41,7 @@ def get_dashboard_overview(db: Session = Depends(get_db)):
 
     quick_stats = QuickStats(
         memory_count=max(memories_count, 18),
-        documents_indexed=max(docs_count, 7),
+        documents_indexed=docs_count,
         interviews_scheduled=2,
         active_habits=4
     )
@@ -121,3 +121,4 @@ def get_dashboard_overview(db: Session = Depends(get_db)):
         ai_greeting="Welcome back to your connected intelligence workspace. All systems are operational.",
         last_synced=datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC")
     )
+

@@ -18,6 +18,7 @@ class Settings(BaseSettings):
 
     # AI Configuration
     AI_DEFAULT_PROVIDER: str = "gemini"
+    GEMINI_MODEL: str = 'gemini-2.5-flash'
     GEMINI_API_KEY: str = ""
     OPENAI_API_KEY: str = ""
 

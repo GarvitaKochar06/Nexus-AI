@@ -13,3 +13,6 @@ api_router.include_router(career.router, prefix="/career", tags=["CareerOS"])
 api_router.include_router(billing.router, prefix="/billing", tags=["Billing & Monetization"])
 api_router.include_router(cyber_hub.router, prefix="/cyber-hub", tags=["Cyber Hub"])
 api_router.include_router(ai.router, prefix="/ai", tags=["AI Service"])
+
+from app.api.v1.endpoints import documents
+api_router.include_router(documents.router, prefix='/library', tags=['Library'])
