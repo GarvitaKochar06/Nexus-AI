@@ -89,7 +89,14 @@ async def lifespan(app: FastAPI):
     if settings.ENVIRONMENT == "production":
         if "nexus-dev" in settings.SECRET_KEY or "secret" in settings.SECRET_KEY.lower():
             raise RuntimeError("CRITICAL: Unsafe SECRET_KEY detected in production environment!")
+    from upgrade_jobs import upgrade
+    upgrade()
     seed_initial_data()
+    if os.getenv("RENDER") == "true":
+        import threading
+        def prepare_model():
+            import fetch_model
+        threading.Thread(target=prepare_model, daemon=True).start()
     yield
 
 app = FastAPI(

@@ -9,6 +9,7 @@ type Answer = {answer: string, sources: {name: string, page: number, text: strin
 
 export function Library({title}: {title: string}) {
   const [files, setFiles] = useState<Doc[]>([]);
+  const [semantic, setSemantic] = useState(false);
   const [available, setAvailable] = useState(false);
   const [generate, setGenerate] = useState(false);
   const [question, setQuestion] = useState("");
@@ -19,6 +20,7 @@ export function Library({title}: {title: string}) {
   async function refresh() {
     const data = await libraryRequest("documents");
     setFiles(data.files);
+    setSemantic(data.semantic);
     setAvailable(data.generation);
   }
   async function run(task: () => Promise<void>) {
@@ -58,7 +60,7 @@ export function Library({title}: {title: string}) {
           </div>
           <div className="mt-3 text-xs leading-5 text-slate-300">{available ?
             <label><input type="checkbox" checked={generate} disabled={busy} onChange={e => setGenerate(e.target.checked)}/> Send my question and up to three excerpts to Gemini for a generated answer</label>
-            : "Local keyword search · No external AI service connected"}</div>
+            : (semantic ? "MiniLM semantic search · Local to this server" : "Local keyword search")}</div>
         </form>
         <div aria-live="polite" className="space-y-3 break-words">
           {busy ? "Working…" : result ? <>
@@ -67,7 +69,7 @@ export function Library({title}: {title: string}) {
               <h2 className="text-sm font-medium text-teal-200">[{i+1}] {s.name} · Page {s.page}</h2>
               <p className="mt-3 leading-7 text-slate-200">{s.text}</p>
             </article>)}
-          </> : <p className="text-sm text-slate-400">{files.length ? "Use specific words from your documents to find relevant passages." : "Upload a text-based document to get started."}</p>}
+          </> : <p className="text-sm text-slate-400">{files.length ? "Ask a question about your uploaded files." : "Upload a text-based document to get started."}</p>}
         </div>
       </div>
       <aside className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-4 min-w-0">
@@ -103,4 +105,5 @@ export function Library({title}: {title: string}) {
     </div>
   </section>;
 }
+
 

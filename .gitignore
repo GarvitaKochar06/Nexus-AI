@@ -133,3 +133,5 @@ $RECYCLE.BIN/
 *.sublime-project
 *.swp
 *.swo
+
+backend/minilm/

@@ -33,6 +33,7 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
   { name: "AI Assistant", href: "/assistant", icon: Sparkles },
+  { name: 'Resume review', href: '/resume', icon: FileText },
   { name: "CareerOS", href: "/career", icon: Briefcase },
   { name: "LifeOS Planner", href: "/lifeos", icon: CalendarDays },
   { name: "Second Brain", href: "/second-brain", icon: Brain },
@@ -100,4 +101,5 @@ export function Sidebar() {
     </aside>
   );
 }
+
 

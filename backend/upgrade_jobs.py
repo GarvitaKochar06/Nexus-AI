@@ -3,7 +3,7 @@ from sqlalchemy import inspect
 from app.core.database import engine
 from app.models.entities import JobApplication
 
-if __name__ == "__main__":
+def upgrade():
     with engine.begin() as conn:
         inspector = inspect(conn)
         if inspector.has_table("job_applications"):
@@ -12,3 +12,6 @@ if __name__ == "__main__":
                 if name not in present:
                     kind = JobApplication.__table__.c[name].type.compile(dialect=engine.dialect)
                     conn.exec_driver_sql(f"ALTER TABLE job_applications ADD COLUMN {name} {kind}")
+
+if __name__ == "__main__":
+    upgrade()

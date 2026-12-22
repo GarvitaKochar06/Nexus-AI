@@ -83,3 +83,20 @@ def test_generation_opt_in(monkeypatch):
         assert ask(False)["sources"] and not calls
         assert ask(True)["answer"] == "Friday [1]"
         assert len(calls) == 1
+
+def test_semantic_resume():
+    from app.core import semantic
+    import pytest
+    if not semantic.available():
+        pytest.skip("Run python fetch_model.py to exercise MiniLM")
+    with TestClient(app) as client:
+        a, b = register(client, "Kim"), register(client, "Bo")
+        upload = client.post(ROOT + "/documents", headers=a, files={"file": ("notes.txt", b"The car costs 500 dollars.")})
+        assert client.post(ROOT + "/ask", headers=a, json={"question":"How much is the automobile?"}).json()["sources"][0]["name"] == "notes.txt"
+        doc = client.post(ROOT + "/documents", headers=a, files={"file": ("resume.md", b"Projects\nBuilt a Python API.")})
+        body = {"document_id":doc.json()["id"], "description":"Python, SQL and C++ experience"}
+        assert client.post(ROOT + "/resume", headers=b, json=body).status_code == 404
+        result = client.post(ROOT + "/resume", headers=a, json=body).json()
+        assert result["evidence"][0]["skill"] == "Python"
+        assert result["missing"] == ["SQL", "C++"]
+        assert client.delete(ROOT + "/documents/" + upload.json()["id"], headers=a).is_success
