@@ -28,3 +28,58 @@ def test_library():
         assert sources(a) == [{"name": "notes.txt", "page": 1, "text": "Orchid ships on Friday."}]
         assert client.delete(path, headers=a).is_success
         assert not sources(a)
+
+def test_workspace():
+    with TestClient(app) as client:
+        a, b = register(client, "Jess"), register(client, "Cleo")
+        for route, data in [
+            ("memory/", {"category":"goal","content":"Study"}),
+            ("lifeos/tasks", {"title":"Review"}),
+            ("career/applications", {"company_name":"Example","job_title":"Analyst"}),
+        ]:
+            url = "/api/v1/" + route
+            assert client.post(url, headers=a, json=data).is_success
+            assert len(client.get(url, headers=a).json()) == 1
+            assert not client.get(url, headers=b).json()
+        assert client.get("/api/v1/career/applications/analytics", headers=a).json()["total"] == 1
+        for account, count in [(a, 1), (b, 0)]:
+            stats = client.get("/api/v1/dashboard/overview", headers=account).json()
+            assert stats["metrics"]["active_tasks_count"] == count
+            assert stats["quick_stats"]["memory_count"] == count
+
+def test_ranked_evidence():
+    import json
+    from app.api.v1.endpoints.documents import rank
+    rows = [("plan.pdf", json.dumps(["Orchid project budget is $500.", "Orchid trials start Friday."])),
+            ("guide.md", json.dumps(["Maple project trials end Monday."]))]
+    for question, expected in [
+        ("Orchid trials", ("plan.pdf", 2)),
+        ("What is the project budget?", ("plan.pdf", 1)),
+        ("When do Maple trials end?", ("guide.md", 1)),
+        ("Friday", ("plan.pdf", 2)),
+        ("Which project is Maple?", ("guide.md", 1)),
+    ]:
+        best = rank(question, rows)[0]
+        assert (best["name"], best["page"]) == expected
+    assert rank("Where is Saturn?", rows) == []
+
+
+def test_generation_opt_in(monkeypatch):
+    import httpx
+    from app.api.v1.endpoints import documents
+    calls = []
+    def generate(url, **kwargs):
+        calls.append(kwargs["json"])
+        return httpx.Response(200, request=httpx.Request("POST", url), json={
+            "candidates":[{"content":{"parts":[{"text":"Friday [1]"}]}}]})
+    monkeypatch.setattr(documents.settings, "GEMINI_API_KEY", "test-only")
+    monkeypatch.setattr(documents.httpx, "post", generate)
+    with TestClient(app) as client:
+        headers = register(client, "Ravi")
+        client.post(ROOT + "/documents", headers=headers, files={"file":("a.txt", b"Orchid ships Friday")})
+        def ask(generate):
+            return client.post(ROOT + "/ask", headers=headers, json={
+                "question":"When does Orchid ship?", "generate":generate}).json()
+        assert ask(False)["sources"] and not calls
+        assert ask(True)["answer"] == "Friday [1]"
+        assert len(calls) == 1

@@ -16,3 +16,6 @@ api_router.include_router(ai.router, prefix="/ai", tags=["AI Service"])
 
 from app.api.v1.endpoints import documents
 api_router.include_router(documents.router, prefix='/library', tags=['Library'])
+
+from app.api.v1.endpoints import job_application
+api_router.include_router(job_application.router, prefix="/career", tags=["CareerOS"])

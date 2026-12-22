@@ -1,3 +1,4 @@
+from app.core.security import get_current_user
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from typing import List, Optional
@@ -20,8 +21,7 @@ def get_user(job_app: JobApplication, user_id: str):
     return job_app
 
 @router.post("/applications", response_model=JobApplicationResponse)
-def create_application(payload: JobApplicationCreate, db: Session = Depends(get_db), user: User = Depends(lambda: None)):
-    # In production user is obtained from auth dependency; here we assume a placeholder
+def create_application(payload: JobApplicationCreate, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     if not user:
         raise HTTPException(status_code=401, detail="Authentication required")
     # Prevent duplicate (same company+title+user)
@@ -61,7 +61,7 @@ def list_applications(
     location: Optional[str] = Query(None),
     work_mode: Optional[str] = Query(None),
     db: Session = Depends(get_db),
-    user: User = Depends(lambda: None),
+    user: User = Depends(get_current_user),
 ):
     if not user:
         raise HTTPException(status_code=401, detail="Authentication required")
@@ -76,44 +76,8 @@ def list_applications(
         query = query.filter(JobApplication.work_mode == work_mode)
     return query.all()
 
-@router.get("/applications/{app_id}", response_model=JobApplicationResponse)
-def get_application(app_id: str, db: Session = Depends(get_db), user: User = Depends(lambda: None)):
-    if not user:
-        raise HTTPException(status_code=401, detail="Authentication required")
-    job_app = db.query(JobApplication).filter(JobApplication.id == app_id).first()
-    if not job_app:
-        raise HTTPException(status_code=404, detail="Application not found")
-    get_user(job_app, user.id)
-    return job_app
-
-@router.patch("/applications/{app_id}", response_model=JobApplicationResponse)
-def update_application(app_id: str, payload: JobApplicationUpdate, db: Session = Depends(get_db), user: User = Depends(lambda: None)):
-    if not user:
-        raise HTTPException(status_code=401, detail="Authentication required")
-    job_app = db.query(JobApplication).filter(JobApplication.id == app_id).first()
-    if not job_app:
-        raise HTTPException(status_code=404, detail="Application not found")
-    get_user(job_app, user.id)
-    for attr, value in payload.dict(exclude_unset=True).items():
-        setattr(job_app, attr, value)
-    db.commit()
-    db.refresh(job_app)
-    return job_app
-
-@router.delete("/applications/{app_id}")
-def delete_application(app_id: str, db: Session = Depends(get_db), user: User = Depends(lambda: None)):
-    if not user:
-        raise HTTPException(status_code=401, detail="Authentication required")
-    job_app = db.query(JobApplication).filter(JobApplication.id == app_id).first()
-    if not job_app:
-        raise HTTPException(status_code=404, detail="Application not found")
-    get_user(job_app, user.id)
-    db.delete(job_app)
-    db.commit()
-    return {"detail": "Deleted"}
-
 @router.get("/applications/analytics", response_model=JobAnalyticsResponse)
-def application_analytics(db: Session = Depends(get_db), user: User = Depends(lambda: None)):
+def application_analytics(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     if not user:
         raise HTTPException(status_code=401, detail="Authentication required")
     from sqlalchemy import func
@@ -126,3 +90,39 @@ def application_analytics(db: Session = Depends(get_db), user: User = Depends(la
     status_counts = {status: cnt for status, cnt in counts}
     total = sum(status_counts.values())
     return JobAnalyticsResponse(status_counts=status_counts, total=total)
+
+@router.get("/applications/{app_id}", response_model=JobApplicationResponse)
+def get_application(app_id: str, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    if not user:
+        raise HTTPException(status_code=401, detail="Authentication required")
+    job_app = db.query(JobApplication).filter(JobApplication.id == app_id).first()
+    if not job_app:
+        raise HTTPException(status_code=404, detail="Application not found")
+    get_user(job_app, user.id)
+    return job_app
+
+@router.patch("/applications/{app_id}", response_model=JobApplicationResponse)
+def update_application(app_id: str, payload: JobApplicationUpdate, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    if not user:
+        raise HTTPException(status_code=401, detail="Authentication required")
+    job_app = db.query(JobApplication).filter(JobApplication.id == app_id).first()
+    if not job_app:
+        raise HTTPException(status_code=404, detail="Application not found")
+    get_user(job_app, user.id)
+    for attr, value in payload.model_dump(exclude_unset=True).items():
+        setattr(job_app, attr, value)
+    db.commit()
+    db.refresh(job_app)
+    return job_app
+
+@router.delete("/applications/{app_id}")
+def delete_application(app_id: str, db: Session = Depends(get_db), user: User = Depends(get_current_user)):
+    if not user:
+        raise HTTPException(status_code=401, detail="Authentication required")
+    job_app = db.query(JobApplication).filter(JobApplication.id == app_id).first()
+    if not job_app:
+        raise HTTPException(status_code=404, detail="Application not found")
+    get_user(job_app, user.id)
+    db.delete(job_app)
+    db.commit()
+    return {"detail": "Deleted"}

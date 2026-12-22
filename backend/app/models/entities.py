@@ -278,6 +278,11 @@ class JobApplication(Base):
     company_name = Column(String(200), nullable=False)
     job_title = Column(String(255), nullable=False)
     status = Column(String(50), default="saved") # 'saved', 'ready_to_apply', 'applied', 'interview', 'offer', 'rejected'
+    location = Column(String(255))
+    work_mode = Column(String(50))
+    salary_range = Column(String(100))
+    application_url = Column(Text)
+    deadline = Column(DateTime)
     applied_date = Column(DateTime, nullable=True)
     notes = Column(Text, nullable=True)
     created_at = Column(DateTime, default=utc_now)

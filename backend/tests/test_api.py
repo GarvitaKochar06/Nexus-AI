@@ -12,12 +12,7 @@ def test_health_check():
 
 def test_dashboard_overview():
     response = client.get("/api/v1/dashboard/overview")
-    assert response.status_code == 200
-    data = response.json()
-    assert "metrics" in data
-    assert "quick_stats" in data
-    assert "top_opportunities" in data
-    assert data["metrics"]["ai_credits_available"] >= 0
+    assert response.status_code == 401
 
 def test_billing_plans():
     response = client.get("/api/v1/billing/plans")

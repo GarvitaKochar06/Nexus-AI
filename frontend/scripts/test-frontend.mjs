@@ -38,7 +38,8 @@ async function runTests() {
   console.log("✓ Authentication login validated successfully");
 
   // 3. Test Dashboard Overview
-  const overviewRes = await fetch(`${API_BASE}/dashboard/overview`);
+  const headers = { "Content-Type": "application/json", Authorization: "Bearer " + loginData.access_token };
+  const overviewRes = await fetch(`${API_BASE}/dashboard/overview`, { headers });
   assert.strictEqual(overviewRes.status, 200, "Dashboard overview should return 200");
   const overview = await overviewRes.json();
   assert.ok(overview.metrics, "Metrics should be present");
@@ -48,7 +49,7 @@ async function runTests() {
   const taskTitle = `Integration Test Task ${Date.now()}`;
   const createTaskRes = await fetch(`${API_BASE}/lifeos/tasks`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers,
     body: JSON.stringify({
       title: taskTitle,
       priority: "high",
@@ -61,7 +62,7 @@ async function runTests() {
   console.log("✓ LifeOS task creation succeeded. ID:", task.id);
 
   // 5. Test CareerOS Skills
-  const skillsRes = await fetch(`${API_BASE}/career/skills`);
+  const skillsRes = await fetch(`${API_BASE}/career/skills`, { headers });
   assert.strictEqual(skillsRes.status, 200, "Skills should return 200");
   const skills = await skillsRes.json();
   assert.ok(skills.length > 0, "Skills list should not be empty");
@@ -70,7 +71,7 @@ async function runTests() {
   // 6. Test Cyber Hub Password Analyzer
   const pwdRes = await fetch(`${API_BASE}/cyber-hub/password-analyzer`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers,
     body: JSON.stringify({ password: "NexusSecure#2026!" }),
   });
   assert.strictEqual(pwdRes.status, 200, "Password analyzer should return 200");
@@ -85,3 +86,4 @@ runTests().catch((err) => {
   console.error("Test failed:", err);
   process.exit(1);
 });
+

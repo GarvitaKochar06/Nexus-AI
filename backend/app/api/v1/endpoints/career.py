@@ -1,3 +1,4 @@
+from app.core.security import get_current_user
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from typing import List
@@ -8,8 +9,8 @@ from app.schemas.modules import SkillResponse
 router = APIRouter()
 
 @router.get("/skills", response_model=List[SkillResponse])
-def get_skills(db: Session = Depends(get_db)):
-    skills = db.query(UserSkill).all()
+def get_skills(db: Session = Depends(get_db), user=Depends(get_current_user)):
+    skills = db.query(UserSkill).join(CareerProfile).filter(CareerProfile.user_id == user.id).all()
     if not skills:
         return [
             {"id": "sk-1", "skill_name": "Python & FastAPI", "category": "technical", "proficiency_level": 5, "is_verified": True},
