@@ -216,3 +216,13 @@ export async function analyzePasswordSecurity(password: string): Promise<Passwor
   if (!res.ok) throw new Error("Failed to analyze password");
   return await res.json();
 }
+
+export async function libraryRequest(path: string, init: RequestInit = {}) {
+  const headers = new Headers(getHeaders());
+  if (init.body instanceof FormData) headers.delete("Content-Type");
+  const res = await fetch(API_BASE + "/library/" + path, { ...init, headers, cache: "no-store" });
+  if (res.status === 401) throw new Error("Sign in to access your library.");
+  const data = await res.json();
+  if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Request failed.");
+  return data;
+}
