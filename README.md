@@ -1,135 +1,70 @@
-# NEXUS AI — Personal Intelligence. One Connected Workspace.
+# Nexus AI
 
-[![Next.js](https://img.shields.io/badge/Next.js-14.2-black?style=flat-square&logo=next.js)](https://nextjs.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?style=flat-square&logo=fastapi)](https://fastapi.tiangolo.com/)
-[![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python)](https://www.python.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3.4-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
-[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-336791?style=flat-square&logo=postgresql)](https://github.com/pgvector/pgvector)
-[![Status](https://img.shields.io/badge/Architecture-Phase%201%20%26%202%20Verified-06B6D4?style=flat-square)]()
+A personal workspace for searching documents, planning tasks and tracking job applications. Built with Next.js 16, TypeScript, FastAPI and SQLAlchemy.
 
-> **Tagline**: *Your Personal Intelligence. One Connected Workspace.*  
-> **Product Category**: Personal AI Operating System  
-> **Core Architecture**: Next.js 14+ App Router, Python 3.12 FastAPI Modular Monolith, PostgreSQL with `pgvector` semantic embeddings.
+![Nexus landing page](docs/landing.png)
 
----
+[Watch the 12-second walkthrough](docs/library.mp4) · [View the assistant](frontend/public/library.png)
 
-## 1. Product Vision & Philosophy
+## Ask your documents
 
-Nexus AI is an intelligent personal operating system designed to understand users, remember user-approved context, connect life and career activities, and turn information into meaningful actions.
+Sign up, open **Second Brain** and upload a text-based PDF, TXT or Markdown file. Open **AI Assistant** and ask a question using terms from the document. Each result includes the filename, original passage and page number. Deleting a document removes its extracted text.
 
-### The Three Pillars
-1. **Understand the User**: Episodic & semantic memory engine, verified skill evidence, user-controlled privacy.
-2. **Help the User Grow**: Career roadmaps, ATS resume intelligence, skill gap analysis, study plans.
-3. **Take Meaningful Actions**: Assisted job applications, task scheduling, document synthesis with explicit authorization.
+![Search results with a citation to page two](frontend/public/library.png)
 
----
+The server splits pages into overlapping 100-word passages and ranks them by inverse-frequency weighted keyword overlap. It returns up to three matches. This is lexical retrieval. Questions using synonyms can miss relevant passages.
 
-## 2. Feature Implementation Status Matrix
+With a server-side Gemini key, a checkbox lets users send the question and matching excerpts to Gemini for a grounded answer. Search works without a key. When generation fails, the original passages remain available. Check claims against the excerpts.
 
-To provide total clarity for public evaluation, features are explicitly categorized into **Completed & Live**, **Demo / Sandbox Mode**, and **Planned Roadmap**.
+The library accepts up to 20 files per user, 2 MB per file, 50 PDF pages and 150,000 extracted characters per file. Scans require OCR before upload. Extracted text is stored in the application database. Use synthetic documents for demos.
 
-| Module | Feature | Implementation Status | Description |
-| :--- | :--- | :--- | :--- |
-| **Identity & Access** | JWT Authentication & Salted Bcrypt | **Completed & Live** | SHA-256 JWT sessions, bcrypt 4.0.1 password hashing, user registration & login. |
-| **Nexus Core** | Marketing Landing Page (`/`) | **Completed & Live** | Modern SaaS landing page with hero, interactive preview, pricing tiers, and CTAs. |
-| **Workspace Shell** | Protected Dashboard Shell (`/dashboard`) | **Completed & Live** | Responsive layout, sticky sidebar, top navigation, mobile drawer, dark/light theme toggle. |
-| **Personal Memory** | Episodic Memory Controls (`/settings`) | **Completed & Live** | User-controlled memory toggle, retention metrics, and one-click memory purge. |
-| **LifeOS Planner** | Task Manager (`/lifeos`) | **Completed & Live** | Real task creation (`POST /api/v1/lifeos/tasks`), status toggle (`todo` ↔ `completed`), priority tags, habit streak tracker. |
-| **CareerOS** | Verified Skill Inventory (`/career`) | **Completed & Live** | Live skill inventory from backend, target role display, interactive add skill modal. |
-| **Opportunity Radar** | Opportunity Discovery Feed (`/radar`) | **Completed & Live** | Live curated opportunities with match scores, skill filters, and Assisted Apply modal. |
-| **Second Brain** | Knowledge Store Dropzone (`/second-brain`) | **Completed & Live** | Document catalog, vector chunk metrics, and grounded semantic retrieval simulation. |
-| **Cyber Hub** | Defensive Safety Tools (`/cyber-hub`) | **Completed & Live** | Real-time password entropy calculator, crack-time estimator, and phishing URL auditor. |
-| **Monetization** | Subscription Tiers & AI Wallet (`/billing`) | **Sandbox Mode** | Transparent tier breakdown (₹0, ₹249, ₹599), credit wallet balance, mock HMAC webhook processor. |
-| **AI Assistant** | Conversational Core (`/assistant`) | **Demo / Connected** | Multi-module context grounding simulator (CareerOS, LifeOS, Memory) awaiting live Gemini API keys. |
-| **Resume Intelligence** | PDF Resume Parser & ATS Tailoring | **Planned (Phase 4)** | Direct PDF resume file upload parser and WeasyPrint export. |
-| **Integrations** | Third-party OAuth (GitHub, Google) | **Planned (Phase 5)** | Social login and calendar synchronization. |
-| **External Payments** | Live Payment Gateway Activation | **Planned (Phase 8)** | Production Razorpay / Cashfree merchant activation after regulatory business compliance. |
+## Run locally
 
----
+Use Python 3.12 and a current Node.js LTS release. Run these commands in separate terminals from the repository root.
 
-## 3. Repository Architecture
+### API
 
-```
-Nexus_AI/
-├── backend/
-│   ├── app/
-│   │   ├── core/           # Config, JWT Security, Database session lifecycle
-│   │   ├── models/         # Complete SQLAlchemy ORM models across all 18 modules
-│   │   ├── schemas/        # Pydantic v2 schemas and validation
-│   │   ├── api/v1/         # REST API routers (Auth, Dashboard, Memory, LifeOS, Career, Billing, CyberHub)
-│   │   └── main.py         # FastAPI application entry with lifespan seeders
-│   ├── tests/              # Pytest automated test suite (100% passing)
-│   ├── requirements.txt    # Pinned Python dependencies
-│   ├── requirements.lock   # Exact frozen dependencies lockfile
-│   ├── .env.example        # Environment configuration template
-│   └── .venv/              # Isolated virtual environment (gitignored)
-├── frontend/
-│   ├── src/
-│   │   ├── app/            # Next.js 14 App Router pages (14 static & dynamic routes)
-│   │   ├── components/     # UI Component Library (Button, Card, Badge, Modal, Input, ThemeToggle)
-│   │   ├── context/        # Global AuthContext & ThemeContext
-│   │   ├── lib/            # Backend API client with fetch helpers
-│   │   └── types/          # TypeScript contracts matching backend models
-│   ├── scripts/            # Automated frontend-backend integration test script
-│   ├── package.json
-│   ├── tailwind.config.js
-│   ├── tsconfig.json
-│   └── .env.example        # Frontend environment template
-├── docs/                   # Complete Product Architecture, Database Schema, and Roadmap
-├── .gitignore              # Multi-tier exclusion for secrets, DBs, venvs, and build outputs
-└── README.md
-```
-
----
-
-## 4. Quick Start (Windows / macOS / Linux)
-
-### Prerequisites
-- **Python 3.12+**
-- **Node.js 20+**
-- **npm** or **pnpm**
-
-### 1. Backend Setup (FastAPI)
 ```powershell
 cd backend
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1  # On Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python upgrade_jobs.py
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
-- Interactive API Documentation: **`http://127.0.0.1:8000/docs`**
-- Healthcheck: **`http://127.0.0.1:8000/health`**
 
-### 2. Frontend Setup (Next.js)
+On macOS or Linux use `source .venv/bin/activate`. SQLite is the default. Back up any existing database before running the idempotent job application schema upgrade. The API creates missing tables on startup.
+
+Set a unique random `SECRET_KEY` in backend/.env before sharing a deployment. Optional settings include `DATABASE_URL`, `GEMINI_API_KEY` and `GEMINI_MODEL`. Keep keys out of client code and Git. [Local API docs](http://127.0.0.1:8000/docs)
+
+### Web app
+
 ```powershell
 cd frontend
-npm install
+npm ci
 npm run dev
 ```
-- Web Application: **`http://localhost:3000`**
 
-### 3. Running Automated Tests
-```powershell
-# Run backend pytest suite
-cd backend
-.\.venv\Scripts\python.exe -m pytest tests/
+Open [Nexus](http://127.0.0.1:3000/signup). For a separate API host, configure NEXT_PUBLIC_API_URL before building and allow the web origin in backend CORS_ORIGINS.
 
-# Run frontend-backend integration suite
-cd frontend
-node scripts/test-frontend.mjs
-```
+## Verification
 
----
+| Check | Local result |
+| --- | --- |
+| Backend, run python -m pytest from backend | 8 passed, including two-account isolation and a mocked Gemini request |
+| Retrieval smoke test | Correct first page for 5 of 5 hand-written questions across three synthetic passages. One unrelated query returned no matches |
+| Integration, run node scripts/test-frontend.mjs from frontend against a local test API | Passed. Creates a sample account and task |
+| Production frontend build, run npm run build -- --webpack | Passed |
+| Chrome walkthrough | Signup, two-page PDF upload, page 2 evidence, deletion and mobile layout at 390 px passed |
 
-## 5. Security & Privacy Guarantees
+The small retrieval test checks regressions. It does not measure real-world accuracy or generated answer quality. Live Gemini responses have not been evaluated.
 
-- **Zero Hardcoded Secrets**: All private keys, JWT secrets, and API credentials are read from `.env` (strictly excluded via `.gitignore`).
-- **No Data Fabrication**: Resume intelligence and Opportunity Radar are grounded in verified CareerOS evidence. The platform never invents unverified achievements or false skills.
-- **Defensive Sandbox Mode**: Payments and automated job applications operate in safe developer sandbox mode during initial evaluation.
-- **Row-Level Tenant Isolation**: All persistence queries strictly filter by authenticated `user_id`.
+## Scope
 
----
+The document assistant answers each query independently. The older /ai/completion route is a separate sandbox. Task and memory APIs, dashboard counts and the /api/v1/career/applications endpoints require authentication. Some dashboard activity, skills, opportunities and plan information are sample data. Payments remain in sandbox mode. Resume tailoring, OAuth and semantic vector search remain future work.
 
-## 6. License
+This is a portfolio prototype. Before opening public uploads, add resource isolation for PDF processing, provider quotas and production monitoring.
+
+## License
+
 Copyright © 2026 Nexus AI. All rights reserved.
