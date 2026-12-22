@@ -27,122 +27,32 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-[#090D16] text-slate-100 flex flex-col selection:bg-cyan-500 selection:text-black">
-      {/* ---------------- NAVIGATION ---------------- */}
-      <nav className="h-18 border-b border-slate-800/80 bg-slate-950/70 backdrop-blur-xl px-6 lg:px-12 flex items-center justify-between sticky top-0 z-50">
-        <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 via-blue-600 to-violet-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
-            <Sparkles className="w-5 h-5 text-white" />
-          </div>
+      <div className="bg-[#f6f5f0] text-[#142f2e]">
+        <nav className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center gap-6 border-b border-black/10 text-sm">
+          <Link href="/" className="flex items-center gap-3 font-semibold tracking-tight text-xl mr-auto">
+            <span className="bg-[#143e39] text-white rounded-md px-2 font-serif italic">N</span>Nexus AI
+          </Link>
+          <a className="hidden md:block" href="#features">Workspace</a>
+          <a className="hidden md:block" href="#pricing">Plans</a>
+          <Link href="/login">Sign in</Link>
+          <Link href="/signup" className="hidden sm:block rounded-md bg-[#143e39] px-4 py-2 text-white">Create account</Link>
+        </nav>
+        <section className="max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-28 grid lg:grid-cols-[0.9fr_1.1fr] gap-12 items-center">
           <div>
-            <span className="font-bold text-lg tracking-tight bg-gradient-to-r from-cyan-400 via-blue-300 to-white bg-clip-text text-transparent">
-              NEXUS AI
-            </span>
-            <span className="hidden sm:inline-block ml-2 text-[10px] text-cyan-400 border border-cyan-500/30 px-1.5 py-0.5 rounded font-mono">
-              v1.0 OS
-            </span>
-          </div>
-        </div>
-
-        <div className="hidden md:flex items-center gap-8 text-xs font-medium text-slate-300">
-          <a href="#features" className="hover:text-cyan-400 transition-colors">Ecosystem</a>
-          <a href="#comparison" className="hover:text-cyan-400 transition-colors">Why Nexus</a>
-          <a href="#pricing" className="hover:text-cyan-400 transition-colors">Pricing</a>
-          <Link href="/assistant" className="hover:text-cyan-400 transition-colors flex items-center gap-1">
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-            <span>Assistant</span>
-          </Link>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <ThemeToggle />
-          <Link
-            href="/login"
-            className="text-xs font-medium text-slate-300 hover:text-white px-3 py-2 rounded-lg hover:bg-slate-900 transition-colors"
-          >
-            Sign In
-          </Link>
-          <Link
-            href="/dashboard"
-            className="text-xs font-semibold px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-lg shadow-cyan-500/20 transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center gap-1.5"
-          >
-            <span>Launch Workspace</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-      </nav>
-
-      {/* ---------------- HERO SECTION ---------------- */}
-      <section className="relative pt-20 pb-24 px-6 lg:px-12 max-w-7xl mx-auto w-full text-center">
-        {/* Glow ambient background */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-r from-cyan-500/15 via-blue-600/15 to-violet-600/15 rounded-full blur-3xl pointer-events-none -z-10" />
-
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-cyan-950/40 border border-cyan-500/30 text-cyan-300 text-xs font-medium mb-6">
-          <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-          <span>Your Personal Intelligence • One Connected Workspace</span>
-        </div>
-
-        <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white max-w-5xl mx-auto leading-[1.1] mb-6">
-          AI that doesn&apos;t just answer.{" "}
-          <span className="bg-gradient-to-r from-cyan-400 via-blue-400 to-violet-400 bg-clip-text text-transparent">
-            AI that understands your journey.
-          </span>
-        </h1>
-
-        <p className="text-base sm:text-lg text-slate-400 max-w-3xl mx-auto leading-relaxed mb-10">
-          Nexus AI connects your episodic memory, career trajectory, daily productivity, and personal knowledge into one cohesive operating system. Powered by real backend architecture with zero fabricated claims.
-        </p>
-
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14">
-          <Link
-            href="/dashboard"
-            className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 hover:from-cyan-400 hover:to-violet-500 text-white font-semibold text-sm shadow-xl shadow-cyan-500/25 transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
-          >
-            <span>Open Connected Workspace</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-          <Link
-            href="/login"
-            className="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-sm transition-all hover:scale-[1.02] active:scale-[0.98] flex items-center justify-center gap-2"
-          >
-            <span>Sign In / Demo Account</span>
-          </Link>
-        </div>
-
-        {/* Feature Badges Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
-          <div className="p-4 rounded-xl border border-slate-800/80 bg-slate-900/40 backdrop-blur">
-            <div className="text-cyan-400 font-semibold text-sm mb-1 flex items-center gap-1.5">
-              <Database className="w-4 h-4" />
-              <span>Personal Memory</span>
+            <h1 className="text-5xl sm:text-6xl xl:text-7xl font-serif tracking-[-0.045em] leading-[1.04]">From research<br/>to your <em>next step.</em></h1>
+            <p className="max-w-md text-lg leading-8 mt-6 text-[#48605c]">Find the exact page in your notes, plan the work ahead and track your applications in one workspace.</p>
+            <div className="flex flex-wrap gap-6 items-center mt-8 text-sm font-medium">
+              <Link href="/signup" className="flex items-center gap-4 rounded-md bg-[#143e39] text-white py-3 px-5">Get started <ArrowRight size={16}/></Link>
+              <a href="#features" className="underline underline-offset-4">Explore features</a>
             </div>
-            <p className="text-[11px] text-slate-400">User-approved episodic & semantic memory engine.</p>
           </div>
-          <div className="p-4 rounded-xl border border-slate-800/80 bg-slate-900/40 backdrop-blur">
-            <div className="text-purple-400 font-semibold text-sm mb-1 flex items-center gap-1.5">
-              <FileText className="w-4 h-4" />
-              <span>Resume Intelligence</span>
-            </div>
-            <p className="text-[11px] text-slate-400">ATS gap analysis and truthful profile-backed tailoring.</p>
-          </div>
-          <div className="p-4 rounded-xl border border-slate-800/80 bg-slate-900/40 backdrop-blur">
-            <div className="text-blue-400 font-semibold text-sm mb-1 flex items-center gap-1.5">
-              <Calendar className="w-4 h-4" />
-              <span>LifeOS Planner</span>
-            </div>
-            <p className="text-[11px] text-slate-400">Time-blocking, habits, and editable AI schedules.</p>
-          </div>
-          <div className="p-4 rounded-xl border border-slate-800/80 bg-slate-900/40 backdrop-blur">
-            <div className="text-emerald-400 font-semibold text-sm mb-1 flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4" />
-              <span>Cyber Hub</span>
-            </div>
-            <p className="text-[11px] text-slate-400">Defensive security, password entropy & privacy audits.</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ---------------- INTERACTIVE PRODUCT STAGE ---------------- */}
-      <section className="py-16 px-6 lg:px-12 max-w-7xl mx-auto w-full">
+          <figure>
+            <img src="/library.png" alt="Nexus Assistant showing a passage from page two of research notes" className="rounded-xl shadow-xl w-full"/>
+            <figcaption className="mt-4 text-xs text-[#48605c]">Assistant view · Sample research notes</figcaption>
+          </figure>
+        </section>
+      </div>      {/* ---------------- INTERACTIVE PRODUCT STAGE ---------------- */}
+      <section id="features" className="py-16 px-6 lg:px-12 max-w-7xl mx-auto w-full">
         <div className="text-center mb-10">
           <h2 className="text-xs font-semibold text-cyan-400 uppercase tracking-widest mb-2">
             Interactive Product Preview
@@ -506,3 +416,5 @@ export default function LandingPage() {
     </div>
   );
 }
+
+
