@@ -87,7 +87,7 @@ def seed_initial_data():
 async def lifespan(app: FastAPI):
     # Production security check: ensure weak dev secret key is not deployed
     if settings.ENVIRONMENT == "production":
-        if "nexus-dev" in settings.SECRET_KEY or "secret" in settings.SECRET_KEY.lower():
+        if len(settings.SECRET_KEY) < 32 or "nexus-dev" in settings.SECRET_KEY or "secret" in settings.SECRET_KEY.lower():
             raise RuntimeError("CRITICAL: Unsafe SECRET_KEY detected in production environment!")
     from upgrade_jobs import upgrade
     upgrade()
@@ -106,6 +106,11 @@ app = FastAPI(
     openapi_url=f"{settings.API_V1_STR}/openapi.json",
     lifespan=lifespan
 )
+
+from starlette.middleware.sessions import SessionMiddleware
+app.add_middleware(SessionMiddleware, secret_key=settings.SECRET_KEY,
+                   session_cookie="nexus_oauth", max_age=600,
+                   https_only=settings.API_ORIGIN.startswith("https://"))
 
 # CORS configuration
 app.add_middleware(
@@ -129,3 +134,5 @@ def health_check():
         "ai_provider": settings.AI_DEFAULT_PROVIDER,
         "billing_sandbox": settings.BILLING_SANDBOX_MODE
     }
+
+

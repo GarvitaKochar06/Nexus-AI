@@ -3,18 +3,26 @@ from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 import json
 import os
+import secrets
 
 class Settings(BaseSettings):
     PROJECT_NAME: str = "Nexus AI"
     API_V1_STR: str = "/api/v1"
     ENVIRONMENT: str = "development"
     # In production, must be provided via SECRET_KEY environment variable (min. 32 chars)
-    SECRET_KEY: str = "nexus-dev-insecure-key-change-in-production-min32"
+    SECRET_KEY: str = secrets.token_urlsafe(48)
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
 
     # Database
     DATABASE_URL: str = "sqlite:///./nexus_ai.db"
+
+    WEB_ORIGIN: str = "http://127.0.0.1:3000"
+    API_ORIGIN: str = "http://127.0.0.1:8000"
+    GOOGLE_CLIENT_ID: str = ""
+    GOOGLE_CLIENT_SECRET: str = ""
+    GITHUB_CLIENT_ID: str = ""
+    GITHUB_CLIENT_SECRET: str = ""
 
     # AI Configuration
     AI_DEFAULT_PROVIDER: str = "gemini"
@@ -45,3 +53,5 @@ class Settings(BaseSettings):
     )
 
 settings = Settings()
+
+

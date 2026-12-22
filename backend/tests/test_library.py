@@ -100,3 +100,28 @@ def test_semantic_resume():
         assert result["evidence"][0]["skill"] == "Python"
         assert result["missing"] == ["SQL", "C++"]
         assert client.delete(ROOT + "/documents/" + upload.json()["id"], headers=a).is_success
+
+def test_social_exchange(monkeypatch):
+    from app.api.v1.endpoints import social
+    from starlette.responses import RedirectResponse
+
+    class Provider:
+        async def authorize_redirect(self, request, callback):
+            return RedirectResponse(callback)
+
+        async def authorize_access_token(self, request):
+            return {"userinfo":{"email_verified":True, "sub":"123", "email":"mock@example.org"}}
+
+    monkeypatch.setattr(social, "enabled", ["google"])
+    monkeypatch.setattr(social.oauth, "create_client", lambda _: Provider())
+    with TestClient(app) as client:
+        verifier = "a" * 50
+        root = "/api/v1/oauth"
+        r = client.get(root + "/google/start?challenge=" + social.digest(verifier), follow_redirects=False)
+        r = client.get(root + "/google/callback", follow_redirects=False)
+        code = r.headers["location"].split("#ticket=")[1]
+        def exchange(value):
+            return client.post(root + "/exchange", json={"ticket":code, "verifier":value})
+        assert exchange("b" * 50).status_code == 401
+        assert exchange(verifier).json()["email"] == "mock@example.org"
+        assert exchange(verifier).status_code == 401

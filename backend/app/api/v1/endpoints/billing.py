@@ -1,3 +1,4 @@
+from app.core.security import get_current_user
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 from typing import List
@@ -63,8 +64,8 @@ def get_plans(db: Session = Depends(get_db)):
     return plans
 
 @router.get("/wallet", response_model=WalletResponse)
-def get_wallet(db: Session = Depends(get_db)):
-    wallet = db.query(Wallet).first()
+def get_wallet(db: Session = Depends(get_db), user=Depends(get_current_user)):
+    wallet = db.query(Wallet).filter_by(user_id=user.id).first()
     if not wallet:
         return WalletResponse(
             credits_balance=85,
@@ -72,3 +73,4 @@ def get_wallet(db: Session = Depends(get_db)):
             total_credits_spent=15
         )
     return wallet
+

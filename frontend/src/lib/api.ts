@@ -1,6 +1,6 @@
 import { DashboardOverview, PasswordAnalysisResult } from "@/types";
 
-const API_BASE = `${(process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000").replace(/\/+$/, "").replace(/\/api\/v1$/, "")}/api/v1`;
+export const API_BASE = `${(process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000").replace(/\/+$/, "").replace(/\/api\/v1$/, "")}/api/v1`;
 
 function getHeaders(): HeadersInit {
   const headers: HeadersInit = { "Content-Type": "application/json" };
@@ -226,3 +226,4 @@ export async function libraryRequest(path: string, init: RequestInit = {}) {
   if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Request failed.");
   return data;
 }
+

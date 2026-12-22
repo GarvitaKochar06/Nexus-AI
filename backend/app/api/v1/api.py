@@ -19,3 +19,6 @@ api_router.include_router(documents.router, prefix='/library', tags=['Library'])
 
 from app.api.v1.endpoints import job_application
 api_router.include_router(job_application.router, prefix="/career", tags=["CareerOS"])
+
+from app.api.v1.endpoints import social
+api_router.include_router(social.router, prefix='/oauth', tags=['Sign-in'])
