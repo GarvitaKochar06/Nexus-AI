@@ -52,7 +52,7 @@ export function Sidebar() {
   return (
     <aside className="w-56 shrink-0 border-r border-slate-800 bg-slate-950/80 backdrop-blur-xl flex flex-col h-dvh sticky top-0 z-40 select-none">
       <Link href="/" className="flex h-16 items-center px-6 gap-3 border-b border-slate-800 text-lg font-semibold tracking-tight">
-        <span className="bg-teal-200 text-slate-950 rounded-md px-2 font-serif italic">N</span>Nexus AI
+        <span className="bg-cyan-500 text-slate-950 rounded-md px-2 font-serif italic">N</span>Nexus AI
       </Link>      {/* Navigation List */}
       <div className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
         <div className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider px-3 mb-2">
@@ -66,13 +66,13 @@ export function Sidebar() {
               key={item.href}
               href={item.href}
               className={`flex items-center justify-between px-3 py-2.5 rounded-md text-sm font-medium transition-all group ${isActive
-                  ? "bg-slate-800 text-white"
+                  ? "bg-slate-800 text-slate-100"
                   : "text-slate-400 hover:text-slate-200 hover:bg-slate-900/60"
                 }`}
             >
               <div className="flex items-center gap-3">
                 <Icon
-                  className={`w-4 h-4 transition-colors ${isActive ? "text-teal-200" : "text-slate-400 group-hover:text-slate-200"
+                  className={`w-4 h-4 transition-colors ${isActive ? "text-cyan-200" : "text-slate-400 group-hover:text-slate-200"
                     }`}
                 />
                 <span>{item.name}</span>

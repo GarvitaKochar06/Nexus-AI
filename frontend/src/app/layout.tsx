@@ -14,8 +14,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
-      <body className="min-h-screen bg-[#090D16] text-slate-100 antialiased selection:bg-cyan-500 selection:text-black">
+    <html lang="en" suppressHydrationWarning>
+      <body className="min-h-screen bg-canvas text-slate-100 antialiased selection:bg-cyan-500 selection:text-slate-950">
+        <script dangerouslySetInnerHTML={{__html: "try{document.documentElement.classList.toggle('dark',localStorage.getItem('nexus_theme')==='dark')}catch{}"}} />
         <ThemeProvider>
           <AuthProvider>
             {children}
@@ -25,3 +26,4 @@ export default function RootLayout({
     </html>
   );
 }
+

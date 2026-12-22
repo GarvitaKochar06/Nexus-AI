@@ -65,12 +65,12 @@ export default function CareerOSPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+              <span className="text-[11px] uppercase font-semibold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
                 Career Intelligence
               </span>
               <span className="text-xs text-slate-400">Verified Master Profile</span>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-100 flex items-center gap-2">
               <Briefcase className="w-6 h-6 text-cyan-400" />
               <span>CareerOS Workspace</span>
             </h1>
@@ -88,15 +88,15 @@ export default function CareerOSPage() {
         </div>
 
         {/* Master Career Identity Card */}
-        <div className="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 backdrop-blur-xl grid grid-cols-1 md:grid-cols-4 gap-6">
+        <div className="p-6 rounded-xl border border-slate-800 bg-slate-900/60 backdrop-blur-xl grid grid-cols-1 md:grid-cols-4 gap-6">
           <div className="space-y-1">
             <div className="text-xs text-slate-400 font-medium">Target Role</div>
-            <div className="text-base font-bold text-white">AI Platform Architect</div>
+            <div className="text-base font-bold text-slate-100">AI Platform Architect</div>
             <div className="text-[11px] text-cyan-400">High-Market Relevance</div>
           </div>
           <div className="space-y-1">
             <div className="text-xs text-slate-400 font-medium">Years of Experience</div>
-            <div className="text-base font-bold text-white font-mono">3.5 Years</div>
+            <div className="text-base font-bold text-slate-100 font-mono">3.5 Years</div>
             <div className="text-[11px] text-slate-400">Full-Stack AI Systems</div>
           </div>
           <div className="space-y-1">
@@ -110,15 +110,15 @@ export default function CareerOSPage() {
               <ShieldCheck className="w-4 h-4" />
               <span>100% Truthful Ground-Truth</span>
             </div>
-            <div className="text-[10px] text-slate-500">Zero Fabricated Claims</div>
+            <div className="text-[11px] text-slate-500">Zero Fabricated Claims</div>
           </div>
         </div>
 
         {/* Verified Skills Grid */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-              <Award className="w-4 h-4 text-purple-400" />
+            <h2 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
+              <Award className="w-4 h-4 text-cyan-400" />
               <span>Validated Skill Inventory ({skills.length})</span>
             </h2>
             <span className="text-xs text-slate-400">Connected to Opportunity Radar</span>
@@ -133,15 +133,15 @@ export default function CareerOSPage() {
                 <div className="flex items-start justify-between">
                   <div>
                     <div className="font-semibold text-sm text-slate-100">{skill.skill_name}</div>
-                    <div className="text-[10px] text-slate-400 uppercase tracking-wider">{skill.category}</div>
+                    <div className="text-[11px] text-slate-400 uppercase tracking-wider">{skill.category}</div>
                   </div>
                   {skill.is_verified ? (
-                    <span className="flex items-center gap-1 text-[10px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full font-mono">
+                    <span className="flex items-center gap-1 text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded-full font-mono">
                       <CheckCircle2 className="w-3 h-3" />
                       VERIFIED
                     </span>
                   ) : (
-                    <span className="text-[10px] text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-full font-mono">
+                    <span className="text-[11px] text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-full font-mono">
                       SELF-REPORTED
                     </span>
                   )}
@@ -154,7 +154,7 @@ export default function CareerOSPage() {
                   </div>
                   <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-cyan-500 to-blue-500 rounded-full"
+                      className="h-full bg-cyan-500 rounded-full"
                       style={{ width: `${(skill.proficiency_level / 5) * 100}%` }}
                     />
                   </div>
@@ -165,9 +165,9 @@ export default function CareerOSPage() {
         </div>
 
         {/* Resume Customization Banner */}
-        <div className="p-6 rounded-2xl border border-cyan-500/30 bg-gradient-to-r from-slate-900 to-cyan-950/30 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="p-6 rounded-xl border border-cyan-500/30 bg-slate-900 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="space-y-1">
-            <h3 className="text-base font-semibold text-white flex items-center gap-2">
+            <h3 className="text-base font-semibold text-slate-100 flex items-center gap-2">
               <FileText className="w-4 h-4 text-cyan-400" />
               <span>AI Resume Tailoring Engine</span>
             </h3>

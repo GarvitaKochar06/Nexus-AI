@@ -8,15 +8,15 @@ interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 export function Card({ className, glow = "none", children, ...props }: CardProps) {
   const glowStyles = {
     none: "border-slate-800/80 bg-slate-900/60",
-    cyan: "border-cyan-500/30 bg-slate-900/80 shadow-lg shadow-cyan-500/5",
-    purple: "border-purple-500/30 bg-slate-900/80 shadow-lg shadow-purple-500/5",
-    emerald: "border-emerald-500/30 bg-slate-900/80 shadow-lg shadow-emerald-500/5",
+    cyan: "border-cyan-500/30 bg-slate-900/80  ",
+    purple: "border-cyan-500/30 bg-slate-900/80  shadow-cyan-500/5",
+    emerald: "border-emerald-500/30 bg-slate-900/80  shadow-emerald-500/5",
   };
 
   return (
     <div
       className={cn(
-        "rounded-2xl border backdrop-blur-xl transition-all duration-200",
+        "rounded-xl border backdrop-blur-xl transition-all duration-200",
         glowStyles[glow],
         className
       )}

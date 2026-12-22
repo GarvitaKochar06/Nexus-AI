@@ -67,8 +67,8 @@ export default function DashboardPage() {
   return (
     <DashboardShell credits={data?.metrics.ai_credits_available ?? 85}>
       {/* Welcome Banner & Health Indicator */}
-      <div className="relative overflow-hidden rounded-2xl border border-cyan-500/20 bg-gradient-to-r from-slate-900 via-slate-900 to-cyan-950/40 p-6 lg:p-8 shadow-2xl">
-        <div className="absolute right-0 top-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="relative overflow-hidden rounded-xl border border-cyan-500/20 bg-slate-900 p-6 lg:p-8 ">
+
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
           <div>
             <div className="flex items-center gap-2 mb-2">
@@ -77,9 +77,9 @@ export default function DashboardPage() {
               </span>
               <span className="text-xs text-slate-400">Sandbox Mode Active</span>
             </div>
-            <h1 className="text-2xl lg:text-3xl font-bold tracking-tight text-white mb-2">
+            <h1 className="text-2xl lg:text-3xl font-bold tracking-tight text-slate-100 mb-2">
               Welcome back,{" "}
-              <span className="bg-gradient-to-r from-cyan-400 to-blue-400 bg-clip-text text-transparent">
+              <span className="text-cyan-400">
                 {user?.full_name || data?.user_name || "Alex Vance"}
               </span>
             </h1>
@@ -99,7 +99,7 @@ export default function DashboardPage() {
             </button>
             <Link
               href="/assistant"
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-xs text-white font-semibold flex items-center gap-2 shadow-lg shadow-cyan-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="px-4 py-2 rounded-xl bg-cyan-500 text-xs text-slate-950 font-semibold flex items-center gap-2   transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>Full Assistant</span>
@@ -115,7 +115,7 @@ export default function DashboardPage() {
             <span>AI Credits</span>
             <Zap className="w-3.5 h-3.5 text-amber-400" />
           </div>
-          <div className="text-2xl font-bold text-white font-mono">
+          <div className="text-2xl font-bold text-slate-100 font-mono">
             {data?.metrics.ai_credits_available ?? 85}
           </div>
           <div className="text-[11px] text-emerald-400 mt-1 flex items-center gap-1">
@@ -126,9 +126,9 @@ export default function DashboardPage() {
         <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/60 backdrop-blur">
           <div className="flex items-center justify-between text-slate-400 text-xs mb-2">
             <span>LifeOS Tasks</span>
-            <Calendar className="w-3.5 h-3.5 text-blue-400" />
+            <Calendar className="w-3.5 h-3.5 text-cyan-400" />
           </div>
-          <div className="text-2xl font-bold text-white font-mono">
+          <div className="text-2xl font-bold text-slate-100 font-mono">
             {data?.metrics.active_tasks_count ?? 3}
           </div>
           <div className="text-[11px] text-slate-400 mt-1">Pending focus</div>
@@ -137,12 +137,12 @@ export default function DashboardPage() {
         <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/60 backdrop-blur">
           <div className="flex items-center justify-between text-slate-400 text-xs mb-2">
             <span>Verified Skills</span>
-            <Award className="w-3.5 h-3.5 text-purple-400" />
+            <Award className="w-3.5 h-3.5 text-cyan-400" />
           </div>
-          <div className="text-2xl font-bold text-white font-mono">
+          <div className="text-2xl font-bold text-slate-100 font-mono">
             {data?.metrics.career_skills_count ?? 14}
           </div>
-          <div className="text-[11px] text-purple-400 mt-1">CareerOS Master</div>
+          <div className="text-[11px] text-cyan-400 mt-1">CareerOS Master</div>
         </div>
 
         <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/60 backdrop-blur">
@@ -150,7 +150,7 @@ export default function DashboardPage() {
             <span>Applications</span>
             <Send className="w-3.5 h-3.5 text-cyan-400" />
           </div>
-          <div className="text-2xl font-bold text-white font-mono">
+          <div className="text-2xl font-bold text-slate-100 font-mono">
             {data?.metrics.saved_applications_count ?? 5}
           </div>
           <div className="text-[11px] text-cyan-400 mt-1">2 in interview</div>
@@ -161,7 +161,7 @@ export default function DashboardPage() {
             <span>Habit Streak</span>
             <TrendingUp className="w-3.5 h-3.5 text-emerald-400" />
           </div>
-          <div className="text-2xl font-bold text-white font-mono">
+          <div className="text-2xl font-bold text-slate-100 font-mono">
             {data?.metrics.streak_days ?? 12}d
           </div>
           <div className="text-[11px] text-emerald-400 mt-1">Consistent momentum</div>
@@ -172,7 +172,7 @@ export default function DashboardPage() {
             <span>ATS Average</span>
             <FileText className="w-3.5 h-3.5 text-rose-400" />
           </div>
-          <div className="text-2xl font-bold text-white font-mono">
+          <div className="text-2xl font-bold text-slate-100 font-mono">
             {data?.metrics.ats_average_score ?? 88}%
           </div>
           <div className="text-[11px] text-emerald-400 mt-1">High interview rate</div>
@@ -202,12 +202,12 @@ export default function DashboardPage() {
 
           <Link
             href="/assistant"
-            className="p-4 rounded-xl border border-slate-800 bg-slate-900/40 hover:bg-slate-900/80 hover:border-purple-500/40 transition-all text-left group"
+            className="p-4 rounded-xl border border-slate-800 bg-slate-900/40 hover:bg-slate-900/80 hover:border-cyan-500/40 transition-all text-left group"
           >
-            <div className="w-8 h-8 rounded-lg bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 mb-3 group-hover:scale-110 transition-transform">
+            <div className="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-3 group-hover:scale-110 transition-transform">
               <Brain className="w-4 h-4" />
             </div>
-            <div className="font-semibold text-sm text-slate-200 group-hover:text-purple-400 transition-colors">
+            <div className="font-semibold text-sm text-slate-200 group-hover:text-cyan-400 transition-colors">
               AI Intelligence Session
             </div>
             <p className="text-xs text-slate-400 mt-1">
@@ -217,12 +217,12 @@ export default function DashboardPage() {
 
           <Link
             href="/lifeos"
-            className="p-4 rounded-xl border border-slate-800 bg-slate-900/40 hover:bg-slate-900/80 hover:border-blue-500/40 transition-all text-left group"
+            className="p-4 rounded-xl border border-slate-800 bg-slate-900/40 hover:bg-slate-900/80 hover:border-cyan-500/40 transition-all text-left group"
           >
-            <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 mb-3 group-hover:scale-110 transition-transform">
+            <div className="w-8 h-8 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-3 group-hover:scale-110 transition-transform">
               <Calendar className="w-4 h-4" />
             </div>
-            <div className="font-semibold text-sm text-slate-200 group-hover:text-blue-400 transition-colors">
+            <div className="font-semibold text-sm text-slate-200 group-hover:text-cyan-400 transition-colors">
               LifeOS Daily Planner
             </div>
             <p className="text-xs text-slate-400 mt-1">
@@ -290,7 +290,7 @@ export default function DashboardPage() {
                     {opp.required_skills.map((skill) => (
                       <span
                         key={skill}
-                        className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-mono"
+                        className="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-mono"
                       >
                         {skill}
                       </span>
@@ -322,7 +322,7 @@ export default function DashboardPage() {
         <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-base font-semibold text-slate-200 flex items-center gap-2">
-              <Clock className="w-4 h-4 text-violet-400" />
+              <Clock className="w-4 h-4 text-cyan-400" />
               <span>Activity Stream</span>
             </h3>
             <span className="text-xs text-slate-500">Live</span>
@@ -334,7 +334,7 @@ export default function DashboardPage() {
                 <span className="absolute -left-[5px] top-1 w-2.5 h-2.5 rounded-full bg-cyan-500 ring-4 ring-slate-950"></span>
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium text-slate-200">{act.title}</span>
-                  <span className="text-[10px] text-slate-500 font-mono">{act.timestamp}</span>
+                  <span className="text-[11px] text-slate-500 font-mono">{act.timestamp}</span>
                 </div>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
                   {act.description}
@@ -350,7 +350,7 @@ export default function DashboardPage() {
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
                 <span>Cyber Hub — Password Analyzer</span>
               </span>
-              <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+              <span className="text-[11px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                 Defensive
               </span>
             </div>
@@ -368,7 +368,7 @@ export default function DashboardPage() {
               <button
                 onClick={handlePasswordAnalyze}
                 disabled={analyzingPwd || !pwdInput}
-                className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-xs text-white font-medium transition-colors"
+                className="px-3 py-1.5 rounded-lg bg-cyan-500 hover:opacity-90 disabled:opacity-40 text-xs text-slate-950 font-medium transition-colors"
               >
                 {analyzingPwd ? "Checking..." : "Analyze"}
               </button>
@@ -384,7 +384,7 @@ export default function DashboardPage() {
                 <div className="text-slate-400">
                   Estimated Crack Time: <span className="text-slate-200">{pwdAnalysis.estimated_crack_time}</span>
                 </div>
-                <div className="text-slate-500 text-[10px]">
+                <div className="text-slate-500 text-[11px]">
                   {pwdAnalysis.feedback.join(" ")}
                 </div>
               </div>
@@ -395,3 +395,4 @@ export default function DashboardPage() {
     </DashboardShell>
   );
 }
+

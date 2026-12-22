@@ -15,7 +15,7 @@ export function DashboardShell({ children, credits = 85 }: DashboardShellProps) 
   const [isAIChatOpen, setIsAIChatOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-[#090D16]">
+    <div className="flex min-h-screen bg-canvas">
       {/* Sticky Sidebar */}
       <div className="hidden lg:block"><Sidebar /></div>
       {menu && <div className="fixed inset-0 z-50 lg:hidden">

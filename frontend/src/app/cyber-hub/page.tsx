@@ -60,12 +60,12 @@ export default function CyberHubPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+              <span className="text-[11px] uppercase font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                 Defensive Security
               </span>
               <span className="text-xs text-slate-400">Zero Plain-Text Retention</span>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-100 flex items-center gap-2">
               <ShieldCheck className="w-6 h-6 text-emerald-400" />
               <span>Cyber Hub — Personal Safety Matrix</span>
             </h1>
@@ -76,13 +76,13 @@ export default function CyberHubPage() {
         </div>
 
         {/* 1. Password Strength Analyzer */}
-        <div className="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
+        <div className="p-6 rounded-xl border border-slate-800 bg-slate-900/60 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-white flex items-center gap-2">
+            <h2 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
               <KeyRound className="w-4 h-4 text-emerald-400" />
               <span>Password Entropy & Crack-Time Analyzer</span>
             </h2>
-            <span className="text-[10px] font-mono text-slate-500">Local / Fast Heuristics</span>
+            <span className="text-[11px] font-mono text-slate-500">Local / Fast Heuristics</span>
           </div>
 
           <form onSubmit={handleAnalyzePassword} className="space-y-3">
@@ -149,13 +149,13 @@ export default function CyberHubPage() {
         </div>
 
         {/* 2. Suspicious Link Scanner */}
-        <div className="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
+        <div className="p-6 rounded-xl border border-slate-800 bg-slate-900/60 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-white flex items-center gap-2">
+            <h2 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
               <Globe className="w-4 h-4 text-cyan-400" />
               <span>Phishing & Suspicious Link Auditor</span>
             </h2>
-            <span className="text-[10px] font-mono text-slate-500">Heuristic Engine</span>
+            <span className="text-[11px] font-mono text-slate-500">Heuristic Engine</span>
           </div>
 
           <form onSubmit={handleScanUrl} className="flex gap-2">

@@ -39,12 +39,12 @@ export default function BillingPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+              <span className="text-[11px] uppercase font-semibold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
                 Monetization & Billing
               </span>
               <span className="text-xs text-amber-400 font-mono">Sandbox Test Mode Active</span>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-100 flex items-center gap-2">
               <CreditCard className="w-6 h-6 text-cyan-400" />
               <span>Subscription & AI Credit Wallet</span>
             </h1>
@@ -66,14 +66,14 @@ export default function BillingPage() {
         {/* Current Status Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {/* Active Plan */}
-          <div className="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-3">
+          <div className="p-6 rounded-xl border border-slate-800 bg-slate-900/60 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs text-slate-400 font-medium">Active Subscription</span>
-              <span className="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 font-mono">
+              <span className="text-[11px] uppercase font-bold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 font-mono">
                 Active
               </span>
             </div>
-            <div className="text-2xl font-bold text-white">Nexus Pro Tier</div>
+            <div className="text-2xl font-bold text-slate-100">Nexus Pro Tier</div>
             <p className="text-xs text-slate-400 leading-relaxed">
               Full access to ATS Resume Intelligence, Opportunity Radar, Second Brain RAG, and LifeOS Planner.
             </p>
@@ -83,12 +83,12 @@ export default function BillingPage() {
           </div>
 
           {/* Credit Wallet */}
-          <div className="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-3">
+          <div className="p-6 rounded-xl border border-slate-800 bg-slate-900/60 space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-xs text-slate-400 font-medium">Available AI Credits</span>
               <Coins className="w-4 h-4 text-amber-400" />
             </div>
-            <div className="text-2xl font-bold text-white font-mono">
+            <div className="text-2xl font-bold text-slate-100 font-mono">
               {wallet?.credits_balance ?? 85} <span className="text-sm font-normal text-slate-400">Credits</span>
             </div>
             <p className="text-xs text-slate-400 leading-relaxed">
@@ -102,14 +102,14 @@ export default function BillingPage() {
 
         {/* Plans Matrix */}
         <div className="space-y-4">
-          <h2 className="text-sm font-semibold text-white">Available Plans</h2>
+          <h2 className="text-sm font-semibold text-slate-100">Available Plans</h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Free */}
-            <div className="p-6 rounded-2xl border border-slate-800 bg-slate-900/40 space-y-4 flex flex-col justify-between">
+            <div className="p-6 rounded-xl border border-slate-800 bg-slate-900/40 space-y-4 flex flex-col justify-between">
               <div className="space-y-2">
                 <div className="text-xs font-semibold text-slate-400 uppercase">Explorer</div>
-                <div className="text-2xl font-bold text-white">₹0</div>
+                <div className="text-2xl font-bold text-slate-100">₹0</div>
                 <p className="text-xs text-slate-400">Essential personal intelligence.</p>
                 <ul className="text-xs text-slate-300 space-y-2 pt-2">
                   <li className="flex items-center gap-2">
@@ -133,10 +133,10 @@ export default function BillingPage() {
             </div>
 
             {/* Plus */}
-            <div className="p-6 rounded-2xl border border-slate-800 bg-slate-900/40 space-y-4 flex flex-col justify-between">
+            <div className="p-6 rounded-xl border border-slate-800 bg-slate-900/40 space-y-4 flex flex-col justify-between">
               <div className="space-y-2">
                 <div className="text-xs font-semibold text-cyan-400 uppercase">Nexus Plus</div>
-                <div className="text-2xl font-bold text-white">₹249 <span className="text-xs text-slate-400">/ mo</span></div>
+                <div className="text-2xl font-bold text-slate-100">₹249 <span className="text-xs text-slate-400">/ mo</span></div>
                 <p className="text-xs text-slate-400">Full career acceleration & memory.</p>
                 <ul className="text-xs text-slate-300 space-y-2 pt-2">
                   <li className="flex items-center gap-2">
@@ -164,22 +164,22 @@ export default function BillingPage() {
             </div>
 
             {/* Pro */}
-            <div className="p-6 rounded-2xl border border-cyan-500/40 bg-slate-900/80 shadow-xl shadow-cyan-500/10 space-y-4 flex flex-col justify-between">
+            <div className="p-6 rounded-xl border border-cyan-500/40 bg-slate-900/80   space-y-4 flex flex-col justify-between">
               <div className="space-y-2">
-                <div className="text-xs font-semibold text-purple-400 uppercase">Nexus Pro</div>
-                <div className="text-2xl font-bold text-white">₹599 <span className="text-xs text-slate-400">/ mo</span></div>
+                <div className="text-xs font-semibold text-cyan-400 uppercase">Nexus Pro</div>
+                <div className="text-2xl font-bold text-slate-100">₹599 <span className="text-xs text-slate-400">/ mo</span></div>
                 <p className="text-xs text-slate-400">High-volume opportunity radar.</p>
                 <ul className="text-xs text-slate-300 space-y-2 pt-2">
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-purple-400" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" />
                     <span>1,000 Monthly AI credits</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-purple-400" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" />
                     <span>Full Opportunity Radar</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-purple-400" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-cyan-400" />
                     <span>100 Second Brain documents</span>
                   </li>
                 </ul>

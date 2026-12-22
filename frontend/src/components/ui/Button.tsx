@@ -23,7 +23,7 @@ export function Button({
 
   const variants = {
     primary:
-      "bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white shadow-lg shadow-cyan-500/20 active:scale-[0.98]",
+      "bg-cyan-500 text-slate-950   active:scale-[0.98]",
     secondary:
       "bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 active:scale-[0.98]",
     outline:
@@ -31,7 +31,7 @@ export function Button({
     ghost:
       "text-slate-400 hover:text-slate-100 hover:bg-slate-800/60",
     danger:
-      "bg-rose-600 hover:bg-rose-500 text-white shadow-md shadow-rose-600/20 active:scale-[0.98]",
+      "bg-rose-500 hover:opacity-90 text-slate-950   active:scale-[0.98]",
   };
 
   const sizes = {
@@ -71,3 +71,4 @@ export function Button({
     </button>
   );
 }
+

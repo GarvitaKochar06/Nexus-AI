@@ -38,11 +38,11 @@ export default function SettingsPage() {
         {/* Header */}
         <div className="pb-6 border-b border-slate-800">
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+            <span className="text-[11px] uppercase font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
               User Preferences
             </span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-100 flex items-center gap-2">
             <Settings className="w-6 h-6 text-slate-400" />
             <span>Workspace Settings & Privacy</span>
           </h1>
@@ -52,8 +52,8 @@ export default function SettingsPage() {
         </div>
 
         {/* 1. Account Identity */}
-        <div className="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
-          <h2 className="text-sm font-semibold text-white flex items-center gap-2">
+        <div className="p-6 rounded-xl border border-slate-800 bg-slate-900/60 space-y-4">
+          <h2 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
             <User className="w-4 h-4 text-cyan-400" />
             <span>Account Profile</span>
           </h2>
@@ -71,8 +71,8 @@ export default function SettingsPage() {
         </div>
 
         {/* 2. Theme & Appearance */}
-        <div className="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
-          <h2 className="text-sm font-semibold text-white flex items-center gap-2">
+        <div className="p-6 rounded-xl border border-slate-800 bg-slate-900/60 space-y-4">
+          <h2 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
             <Sun className="w-4 h-4 text-amber-400" />
             <span>Theme & Visual Mode</span>
           </h2>
@@ -83,12 +83,12 @@ export default function SettingsPage() {
               className={`p-4 rounded-xl border text-left flex items-center gap-3 transition-all ${
                 theme === "dark"
                   ? "border-cyan-500 bg-cyan-950/20 text-cyan-300"
-                  : "border-slate-800 bg-slate-950 text-slate-400 hover:text-white"
+                  : "border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-100"
               }`}
             >
               <Moon className="w-5 h-5 text-cyan-400" />
               <div>
-                <div className="text-xs font-semibold">Deep Space Dark</div>
+                <div className="text-xs font-semibold">Forest dark</div>
                 <div className="text-[11px] opacity-70">Carbon Slate (#090D16)</div>
               </div>
             </button>
@@ -98,12 +98,12 @@ export default function SettingsPage() {
               className={`p-4 rounded-xl border text-left flex items-center gap-3 transition-all ${
                 theme === "light"
                   ? "border-cyan-500 bg-cyan-950/20 text-cyan-300"
-                  : "border-slate-800 bg-slate-950 text-slate-400 hover:text-white"
+                  : "border-slate-800 bg-slate-950 text-slate-400 hover:text-slate-100"
               }`}
             >
               <Sun className="w-5 h-5 text-amber-400" />
               <div>
-                <div className="text-xs font-semibold">Clean Light Mode</div>
+                <div className="text-xs font-semibold">Warm light</div>
                 <div className="text-[11px] opacity-70">High-Contrast Surface</div>
               </div>
             </button>
@@ -111,13 +111,13 @@ export default function SettingsPage() {
         </div>
 
         {/* 3. Personal Memory Engine Controls */}
-        <div className="p-6 rounded-2xl border border-slate-800 bg-slate-900/60 space-y-4">
+        <div className="p-6 rounded-xl border border-slate-800 bg-slate-900/60 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-              <Database className="w-4 h-4 text-purple-400" />
+            <h2 className="text-sm font-semibold text-slate-100 flex items-center gap-2">
+              <Database className="w-4 h-4 text-cyan-400" />
               <span>Personal Memory Engine & Privacy</span>
             </h2>
-            <span className="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/30 font-mono">
+            <span className="text-[11px] px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 font-mono">
               User-Controlled
             </span>
           </div>
@@ -183,3 +183,4 @@ export default function SettingsPage() {
     </DashboardShell>
   );
 }
+

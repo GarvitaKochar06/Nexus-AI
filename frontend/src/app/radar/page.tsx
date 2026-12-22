@@ -51,12 +51,12 @@ export default function OpportunityRadarPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
+              <span className="text-[11px] uppercase font-semibold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
                 Career Radar
               </span>
               <span className="text-xs text-slate-400">Grounded in CareerOS Profile</span>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-100 flex items-center gap-2">
               <Radar className="w-6 h-6 text-cyan-400" />
               <span>Opportunity Radar</span>
             </h1>
@@ -77,7 +77,7 @@ export default function OpportunityRadarPage() {
                 onClick={() => setFilterRole(cat)}
                 className={`px-3 py-1.5 rounded-lg capitalize font-medium transition-colors ${
                   filterRole === cat
-                    ? "bg-cyan-500 text-black font-semibold"
+                    ? "bg-cyan-500 text-slate-950 font-semibold"
                     : "bg-slate-800 text-slate-300 hover:bg-slate-700"
                 }`}
               >
@@ -96,7 +96,7 @@ export default function OpportunityRadarPage() {
           {opportunities.map((opp) => (
             <div
               key={opp.id}
-              className="p-5 rounded-2xl border border-slate-800 bg-slate-900/40 hover:bg-slate-900/80 transition-all flex flex-col md:flex-row md:items-center justify-between gap-6"
+              className="p-5 rounded-xl border border-slate-800 bg-slate-900/40 hover:bg-slate-900/80 transition-all flex flex-col md:flex-row md:items-center justify-between gap-6"
             >
               <div className="space-y-2">
                 <div className="flex items-center gap-3">
@@ -104,7 +104,7 @@ export default function OpportunityRadarPage() {
                     <Building2 className="w-5 h-5 text-cyan-400" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-white">{opp.job_title}</h3>
+                    <h3 className="text-sm font-semibold text-slate-100">{opp.job_title}</h3>
                     <div className="text-xs text-slate-400">{opp.company_name}</div>
                   </div>
                 </div>
@@ -126,7 +126,7 @@ export default function OpportunityRadarPage() {
                   {opp.required_skills.map((skill) => (
                     <span
                       key={skill}
-                      className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-mono"
+                      className="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-mono"
                     >
                       {skill}
                     </span>
@@ -203,7 +203,7 @@ export default function OpportunityRadarPage() {
             <div className="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-6 h-6" />
             </div>
-            <div className="text-sm font-semibold text-white">Application Successfully Saved</div>
+            <div className="text-sm font-semibold text-slate-100">Application Successfully Saved</div>
             <p className="text-slate-400 text-xs">
               Saved under Application Command Center in CareerOS with status &apos;Ready to Apply&apos;.
             </p>

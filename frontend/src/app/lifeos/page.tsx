@@ -88,13 +88,13 @@ export default function LifeOSPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-[10px] uppercase font-semibold px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/30">
+              <span className="text-[11px] uppercase font-semibold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/30">
                 Productivity Matrix
               </span>
               <span className="text-xs text-slate-400">Real-Time Backend Synced</span>
             </div>
-            <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-              <CalendarDays className="w-6 h-6 text-blue-400" />
+            <h1 className="text-2xl font-bold tracking-tight text-slate-100 flex items-center gap-2">
+              <CalendarDays className="w-6 h-6 text-cyan-400" />
               <span>LifeOS Daily & Weekly Planner</span>
             </h1>
             <p className="text-xs text-slate-400 mt-1">
@@ -118,34 +118,34 @@ export default function LifeOSPage() {
             </div>
             <div>
               <div className="text-xs text-slate-400">Active Habit Streak</div>
-              <div className="text-lg font-bold text-white font-mono">12 Consecutive Days</div>
-              <div className="text-[10px] text-emerald-400">Architecture & Learning habit</div>
+              <div className="text-lg font-bold text-slate-100 font-mono">12 Consecutive Days</div>
+              <div className="text-[11px] text-emerald-400">Architecture & Learning habit</div>
             </div>
           </div>
 
           <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/60 flex items-center gap-4">
-            <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
+            <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
               <Clock className="w-5 h-5" />
             </div>
             <div>
               <div className="text-xs text-slate-400">Pending Tasks</div>
-              <div className="text-lg font-bold text-white font-mono">
+              <div className="text-lg font-bold text-slate-100 font-mono">
                 {tasks.filter((t) => t.status !== "completed").length} Tasks
               </div>
-              <div className="text-[10px] text-blue-400">Estimated ~135 mins focus</div>
+              <div className="text-[11px] text-cyan-400">Estimated ~135 mins focus</div>
             </div>
           </div>
 
           <div className="p-4 rounded-xl border border-slate-800 bg-slate-900/60 flex items-center gap-4">
-            <div className="w-10 h-10 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400">
+            <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
               <CheckCircle2 className="w-5 h-5" />
             </div>
             <div>
               <div className="text-xs text-slate-400">Completed</div>
-              <div className="text-lg font-bold text-white font-mono">
+              <div className="text-lg font-bold text-slate-100 font-mono">
                 {tasks.filter((t) => t.status === "completed").length} Tasks
               </div>
-              <div className="text-[10px] text-purple-400">Archived to Career Timeline</div>
+              <div className="text-[11px] text-cyan-400">Archived to Career Timeline</div>
             </div>
           </div>
         </div>
@@ -153,12 +153,12 @@ export default function LifeOSPage() {
         {/* Task List */}
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-white">Active Priorities</h2>
+            <h2 className="text-sm font-semibold text-slate-100">Active Priorities</h2>
             <span className="text-xs text-slate-500">Click circle to mark completed</span>
           </div>
 
           {tasks.length === 0 && !loading && (
-            <div className="p-12 text-center rounded-2xl border border-slate-800 bg-slate-900/30 space-y-3">
+            <div className="p-12 text-center rounded-xl border border-slate-800 bg-slate-900/30 space-y-3">
               <Calendar className="w-8 h-8 text-slate-600 mx-auto" />
               <div className="text-sm font-medium text-slate-300">No tasks created yet</div>
               <p className="text-xs text-slate-500 max-w-sm mx-auto">
@@ -188,7 +188,7 @@ export default function LifeOSPage() {
                       onClick={() => handleToggleStatus(task)}
                       className={`w-5 h-5 rounded-md flex items-center justify-center transition-colors border ${
                         isDone
-                          ? "bg-emerald-500 text-black border-emerald-500"
+                          ? "bg-emerald-500 text-slate-950 border-emerald-500"
                           : "border-slate-700 hover:border-cyan-400 text-transparent"
                       }`}
                     >
@@ -205,7 +205,7 @@ export default function LifeOSPage() {
                   </div>
 
                   <div className="flex items-center gap-3 flex-shrink-0">
-                    <span className="text-[10px] text-slate-500 font-mono">
+                    <span className="text-[11px] text-slate-500 font-mono">
                       ~{task.estimated_minutes || 30} mins
                     </span>
                     <span
@@ -214,7 +214,7 @@ export default function LifeOSPage() {
                           ? "bg-rose-500/10 text-rose-400 border-rose-500/30"
                           : task.priority === "high"
                           ? "bg-amber-500/10 text-amber-400 border-amber-500/30"
-                          : "bg-blue-500/10 text-blue-400 border-blue-500/30"
+                          : "bg-cyan-500/10 text-cyan-400 border-cyan-500/30"
                       }`}
                     >
                       {task.priority}

@@ -41,7 +41,7 @@ export function Modal({ isOpen, onClose, title, description, children, className
       {/* Modal Dialog */}
       <div
         className={cn(
-          "relative w-full max-w-lg rounded-2xl bg-slate-950 border border-slate-800 p-6 shadow-2xl z-10 animate-in fade-in zoom-in-95 duration-150",
+          "relative w-full max-w-lg rounded-xl bg-slate-950 border border-slate-800 p-6  z-10 animate-in fade-in zoom-in-95 duration-150",
           className
         )}
       >

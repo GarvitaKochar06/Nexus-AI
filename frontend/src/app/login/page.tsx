@@ -68,43 +68,26 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090D16] flex flex-col items-center justify-center p-4 sm:p-6 selection:bg-cyan-500 selection:text-black">
+    <div className="min-h-screen bg-canvas flex flex-col items-center justify-center p-4 sm:p-6 selection:bg-cyan-500 selection:text-slate-950">
       {/* Background glow */}
-      <div className="absolute w-[500px] h-[500px] bg-cyan-500/10 rounded-full blur-3xl pointer-events-none -z-10" />
+
 
       <div className="w-full max-w-md space-y-6">
         {/* Brand header */}
         <div className="text-center space-y-2">
-          <Link href="/" className="inline-flex items-center gap-2 mb-2 group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition-transform">
-              <Sparkles className="w-5 h-5 text-white" />
-            </div>
-            <span className="font-bold text-xl tracking-tight text-white">NEXUS AI</span>
+          <Link href="/" className="inline-flex items-center gap-3 mb-5 text-xl font-semibold tracking-tight">
+            <span className="bg-cyan-500 text-slate-950 rounded-md px-2 font-serif italic">N</span>Nexus AI
           </Link>
-          <h1 className="text-2xl font-bold tracking-tight text-white">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-100">
             Welcome back
           </h1>
           <p className="text-xs text-slate-400">
-            Sign in to access your connected intelligence workspace.
+            Sign in to your workspace.
           </p>
         </div>
 
-        {/* Quick Registration Helper Banner */}
-        <div className="p-3.5 rounded-xl border border-cyan-500/30 bg-cyan-950/20 flex items-center justify-between text-xs">
-          <div className="flex items-center gap-2 text-cyan-300">
-            <UserPlus className="w-4 h-4 text-cyan-400" />
-            <span>New here? Free 50 AI credits on signup</span>
-          </div>
-          <Link
-            href="/signup"
-            className="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 text-[11px] font-semibold transition-colors"
-          >
-            Create Account
-          </Link>
-        </div>
-
         {/* Login Form */}
-        <div className="p-6 sm:p-8 rounded-2xl border border-slate-800 bg-slate-950/80 backdrop-blur-xl shadow-2xl">
+        <div className="p-6 sm:p-8 rounded-xl border border-slate-800 bg-slate-950/80 backdrop-blur-xl ">
           <form onSubmit={handleSubmit} className="space-y-4">
             {error && (
               <div className="p-3 rounded-xl bg-rose-950/40 border border-rose-500/40 text-rose-300 text-xs flex items-center gap-2">
