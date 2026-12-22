@@ -133,3 +133,16 @@ def test_reject_expired_and_invalid_tokens():
         for token in ["invalid", create_access_token("example", timedelta(seconds=-30))]:
             result = client.get(ROOT + "/documents", headers={"Authorization": "Bearer " + token})
             assert result.status_code == 401
+
+def test_login_and_required_claims():
+    import jwt
+    from app.core.config import settings
+    with TestClient(app) as client:
+        register(client, "SessionTest")
+        session = client.post("/api/v1/auth/login", json={
+            "email": "SessionTest@example.org", "password": "Example12345!"}).json()
+        def get_docs(token):
+            return client.get(ROOT + "/documents", headers={"Authorization": "Bearer "+token})
+        assert get_docs(session["access_token"]).status_code == 200
+        no_exp = jwt.encode({"sub":session["user_id"]},settings.SECRET_KEY,algorithm=settings.ALGORITHM)
+        assert get_docs(no_exp).status_code == 401

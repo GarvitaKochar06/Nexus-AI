@@ -1,7 +1,7 @@
 import logging
 from datetime import datetime, timedelta, timezone
 from typing import Optional, Any, Union
-from jose import jwt, JWTError
+import jwt
 from passlib.context import CryptContext
 from app.core.config import settings
 
@@ -50,14 +50,14 @@ def get_current_user(
             credentials.credentials,
             settings.SECRET_KEY,
             algorithms=[settings.ALGORITHM],
-            options={'require_exp': True, 'require_sub': True},
+            options={'require': ['exp', 'sub']},
         )
         user_id = payload.get("sub")
 
         if not isinstance(user_id, str) or not user_id:
             raise auth_error
 
-    except JWTError as error:
+    except jwt.InvalidTokenError as error:
         logger.warning('Session rejected during validation (%s)', type(error).__name__)
         raise auth_error
 
